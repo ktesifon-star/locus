@@ -1,15 +1,15 @@
 const maps = [
-  { id: 'mangystau', src: 'images/maps/map11.png', thumb: 'images/thumbs/map11-framed.webp', portrait: true, title: 'Мангистауская область', region: 'Мангистауская область', type: 'region', year: '2026', projection: 'WGS 84 / UTM zone 39N', dem: 'FABDEM' },
-  { id: 'akmola', src: 'images/maps/map6.jpg', thumb: 'images/thumbs/map6.jpg', title: 'Акмолинская область', region: 'Акмолинская область', type: 'region', year: '2025', projection: 'WGS 84 / UTM zone 42N', dem: 'Copernicus GLO-30' },
-  { id: 'west-kazakhstan', src: 'images/maps/map7.jpg', thumb: 'images/thumbs/map7.jpg', title: 'Западно-Казахстанская область', region: 'Западно-Казахстанская область', type: 'region', year: '2026', projection: 'WGS 84 / UTM zone 39N', dem: 'Copernicus GLO-30' },
-  { id: 'atyrau', src: 'images/maps/map9.jpg', thumb: 'images/thumbs/map9.jpg', title: 'Атырауская область', region: 'Атырауская область', type: 'region', year: '2026', projection: 'WGS 84 / UTM zone 39N', dem: 'Copernicus GLO-30' },
-  { id: 'kostanay', src: 'images/maps/map1.jpg', thumb: 'images/thumbs/map1.jpg', portrait: true, title: 'Костанайская область', region: 'Костанайская область', type: 'region', year: '2025', projection: 'WGS 84 / UTM zone 41N', dem: 'Copernicus GLO-30' },
-  { id: 'pavlodar', src: 'images/maps/map4.jpg', thumb: 'images/thumbs/map4.jpg', portrait: true, title: 'Павлодарская область', region: 'Павлодарская область', type: 'region', year: '2025', projection: 'WGS 84 / UTM zone 43N', dem: 'Copernicus GLO-30' },
-  { id: 'north-kazakhstan', src: 'images/maps/map3.jpg?v=20261215', thumb: 'images/thumbs/map3.jpg?v=20261215', title: 'Северо-Казахстанская область', region: 'Северо-Казахстанская область', type: 'region', year: '2026', projection: 'UTM 42N', dem: 'FABDEM V1-2' },
-  { id: 'g-musrepov', src: 'images/maps/map12.jpg', thumb: 'images/thumbs/map12.webp', portrait: true, title: 'Район имени Г. Мусрепова', region: 'Северо-Казахстанская область', parentRegionId: 'north-kazakhstan', type: 'district', year: '2026', projection: 'WGS 84 / UTM zone 42N', dem: 'Copernicus GLO-30' },
-  { id: 'aiyrtau', src: 'images/maps/map8.jpg', thumb: 'images/thumbs/map8.jpg', portrait: true, title: 'Айыртауский район', region: 'Северо-Казахстанская область', parentRegionId: 'north-kazakhstan', type: 'district', year: '2026', projection: 'WGS 84 / UTM zone 42N', dem: 'Copernicus GLO-30' },
-  { id: 'shal-akyn', src: 'images/maps/map10.jpg', thumb: 'images/thumbs/map10.jpg', portrait: true, title: 'Район Шал акына', region: 'Северо-Казахстанская область', parentRegionId: 'north-kazakhstan', type: 'district', year: '2026', projection: 'WGS 84 / UTM zone 42N', dem: 'Copernicus GLO-30' },
-  { id: 'sozak', src: 'images/maps/map5.jpg', thumb: 'images/thumbs/map5.jpg', portrait: true, title: 'Сузакский район', region: 'Туркестанская область', parentRegionId: 'turkistan', type: 'district', year: '2025', projection: 'WGS 84 / UTM zone 42N', dem: 'Copernicus GLO-30' }
+  { id: 'mangystau', src: 'images/maps/map11.png', thumb: 'images/thumbs/map11-framed.webp', size: [1620, 2287], thumbSize: [740, 1045], portrait: true, title: 'Мангистауская область', region: 'Мангистауская область', type: 'region', year: '2026', projection: 'WGS 84 / UTM zone 39N', dem: 'FABDEM' },
+  { id: 'akmola', src: 'images/maps/map6.jpg', thumb: 'images/thumbs/map6.jpg', size: [2800, 1980], thumbSize: [960, 679], title: 'Акмолинская область', region: 'Акмолинская область', type: 'region', year: '2025', projection: 'WGS 84 / UTM zone 42N', dem: 'Copernicus GLO-30' },
+  { id: 'west-kazakhstan', src: 'images/maps/map7.jpg', thumb: 'images/thumbs/map7.jpg', size: [2800, 1980], thumbSize: [960, 679], title: 'Западно-Казахстанская область', region: 'Западно-Казахстанская область', type: 'region', year: '2026', projection: 'WGS 84 / UTM zone 39N', dem: 'Copernicus GLO-30' },
+  { id: 'atyrau', src: 'images/maps/map9.jpg', thumb: 'images/thumbs/map9.jpg', size: [2800, 1980], thumbSize: [960, 679], title: 'Атырауская область', region: 'Атырауская область', type: 'region', year: '2026', projection: 'WGS 84 / UTM zone 39N', dem: 'Copernicus GLO-30' },
+  { id: 'kostanay', src: 'images/maps/map1.jpg', thumb: 'images/thumbs/map1.jpg', size: [1980, 2800], thumbSize: [679, 960], portrait: true, title: 'Костанайская область', region: 'Костанайская область', type: 'region', year: '2025', projection: 'WGS 84 / UTM zone 41N', dem: 'Copernicus GLO-30' },
+  { id: 'pavlodar', src: 'images/maps/map4.jpg', thumb: 'images/thumbs/map4.jpg', size: [1980, 2800], thumbSize: [679, 960], portrait: true, title: 'Павлодарская область', region: 'Павлодарская область', type: 'region', year: '2025', projection: 'WGS 84 / UTM zone 43N', dem: 'Copernicus GLO-30' },
+  { id: 'north-kazakhstan', src: 'images/maps/map3.jpg?v=20261215', thumb: 'images/thumbs/map3.jpg?v=20261215', size: [2048, 1453], thumbSize: [800, 568], title: 'Северо-Казахстанская область', region: 'Северо-Казахстанская область', type: 'region', year: '2026', projection: 'UTM 42N', dem: 'FABDEM V1-2' },
+  { id: 'g-musrepov', src: 'images/maps/map12.jpg', thumb: 'images/thumbs/map12.webp', size: [1200, 1695], thumbSize: [900, 1271], portrait: true, title: 'Район имени Г. Мусрепова', region: 'Северо-Казахстанская область', parentRegionId: 'north-kazakhstan', type: 'district', year: '2026', projection: 'WGS 84 / UTM zone 42N', dem: 'Copernicus GLO-30' },
+  { id: 'aiyrtau', src: 'images/maps/map8.jpg', thumb: 'images/thumbs/map8.jpg', size: [1980, 2800], thumbSize: [679, 960], portrait: true, title: 'Айыртауский район', region: 'Северо-Казахстанская область', parentRegionId: 'north-kazakhstan', type: 'district', year: '2026', projection: 'WGS 84 / UTM zone 42N', dem: 'Copernicus GLO-30' },
+  { id: 'shal-akyn', src: 'images/maps/map10.jpg', thumb: 'images/thumbs/map10.jpg', size: [2091, 2957], thumbSize: [990, 1400], portrait: true, title: 'Район Шал акына', region: 'Северо-Казахстанская область', parentRegionId: 'north-kazakhstan', type: 'district', year: '2026', projection: 'WGS 84 / UTM zone 42N', dem: 'Copernicus GLO-30' },
+  { id: 'sozak', src: 'images/maps/map5.jpg', thumb: 'images/thumbs/map5.jpg', size: [1980, 2800], thumbSize: [679, 960], portrait: true, title: 'Сузакский район', region: 'Туркестанская область', parentRegionId: 'turkistan', type: 'district', year: '2025', projection: 'WGS 84 / UTM zone 42N', dem: 'Copernicus GLO-30' }
 ];
 
 
@@ -203,6 +203,55 @@ function getDistrictsForRegion(regionId) {
   );
 }
 
+/* Horizontal slices keep the hands and the sides of the photo at their
+   original scale. Only the width between the two inner frame edges changes. */
+const photoFrames = {
+  portrait: {
+    asset: 'images/frames/portrait.webp',
+    opening: [540, 172, 990, 860],
+    thumbCrop: [358.4, 0, 1177.6, 1024],
+    viewerCrop: [380, 85, 1156, 990]
+  },
+  landscape: {
+    asset: 'images/frames/landscape.webp',
+    opening: [286, 198, 1244, 853],
+    thumbCrop: [85.33, 0, 1450.67, 1024],
+    viewerCrop: [115, 115, 1421, 980]
+  }
+};
+
+function photoFrameLayout(map, viewer = false) {
+  const photo = photoFrames[map.portrait ? 'portrait' : 'landscape'];
+  const [start, top, end, bottom] = viewer ? photo.viewerCrop : photo.thumbCrop;
+  const [left, upper, right, lower] = photo.opening;
+  const [mapW, mapH] = viewer ? map.size : map.thumbSize;
+  const sideLeft = left - start;
+  const sideRight = end - right;
+  const openingHeight = lower - upper;
+  const openingWidth = openingHeight * mapW / mapH;
+  const width = sideLeft + openingWidth + sideRight;
+  const height = bottom - top;
+  const pct = (n, d) => (100 * n / d).toFixed(5) + '%';
+  const variables = {
+    '--viewer-map-left': pct(sideLeft, width),
+    '--viewer-map-top': pct(upper - top, height),
+    '--viewer-map-width': pct(openingWidth, width),
+    '--viewer-map-height': pct(openingHeight, height)
+  };
+  const layers = [
+    [0, sideLeft, start, sideLeft],
+    [sideLeft, openingWidth, left, right - left],
+    [sideLeft + openingWidth, sideRight, right, sideRight]
+  ];
+  const art = '<svg class="frame-art" aria-hidden="true" focusable="false" viewBox="0 0 ' +
+    width + ' ' + height + '" preserveAspectRatio="none">' + layers.map(([x, w, srcX, srcW]) =>
+      '<svg x="' + x + '" width="' + w + '" height="' + height + '" viewBox="' +
+      [srcX, top, srcW, height].join(' ') + '" preserveAspectRatio="none" overflow="hidden">' +
+      '<image href="' + photo.asset + '" width="1536" height="1024" preserveAspectRatio="none"></image></svg>'
+    ).join('') + '</svg>';
+  return { width, height, variables, art };
+}
+
 function renderMaps() {
   let filtered;
 
@@ -217,10 +266,14 @@ function renderMaps() {
 
   filtered = sortMapsByTitle(filtered);
 
-  grid.innerHTML = filtered.map(map => `
+  grid.innerHTML = filtered.map(map => {
+    const layout = photoFrameLayout(map);
+    const frameStyle = 'aspect-ratio:' + layout.width + ' / ' + layout.height + ';' +
+      Object.entries(layout.variables).map(([key, value]) => key + ':' + value).join(';');
+    return `
     <article class="map-card${map.portrait ? ' map-card--portrait' : ''}">
       <button class="map-card-button" type="button" data-map-id="${map.id}" aria-label="${t('openMap')} ${getMapTitle(map)}">
-        <span class="map-thumb">
+        <span class="map-thumb" style="${frameStyle}">${layout.art}
           <img src="${map.thumb}" alt="${getMapTitle(map)}" loading="lazy" decoding="async" draggable="false"${map.portrait ? ` data-fallback-src="${map.src}"` : ''}>
         </span>
         <span class="map-label">
@@ -228,7 +281,8 @@ function renderMaps() {
         </span>
       </button>
     </article>
-  `).join('');
+  `;
+  }).join('');
 
   emptyState.hidden = filtered.length !== 0;
 }
@@ -242,9 +296,12 @@ function updateStats() {
   document.getElementById('regionCount').textContent = representedRegions.size;
 }
 
+let activeFrameLayout;
+const viewerFrame = viewerStage.querySelector('.viewer-frame');
+
 function fitViewerFrame() {
-  if (!dialog.open || !viewerStage.offsetWidth || !viewerStage.offsetHeight) return;
-  const ratio = viewerStage.dataset.orientation === 'portrait' ? 776 / 905 : 1306 / 865;
+  if (!dialog.open || !activeFrameLayout || !viewerStage.offsetWidth || !viewerStage.offsetHeight) return;
+  const ratio = activeFrameLayout.width / activeFrameLayout.height;
   const fit = Math.min(viewerStage.offsetWidth, viewerStage.offsetHeight * ratio);
   viewerStage.style.setProperty('--viewer-frame-width', `${Math.floor(fit * zoom)}px`);
   viewerStage.style.setProperty('--viewer-frame-height', `${Math.floor(fit * zoom / ratio)}px`);
@@ -321,7 +378,10 @@ function applyMapLocale(map) {
 function displayMap(map, openDialog = false, source = 'viewer') {
   if (!map) return;
 
-  viewerStage.dataset.orientation = map.portrait ? 'portrait' : 'landscape';
+  activeFrameLayout = photoFrameLayout(map, true);
+  viewerFrame.querySelector('.frame-art')?.remove();
+  viewerFrame.insertAdjacentHTML('afterbegin', activeFrameLayout.art);
+  Object.entries(activeFrameLayout.variables).forEach(([key, value]) => viewerFrame.style.setProperty(key, value));
   viewerImage.src = map.src;
   viewerImage.dataset.mapId = map.id;
   passportYear.textContent = map.year || '—';
