@@ -1,0 +1,33 @@
+/* LOCUS skin: same paper, blue and dark petrol as the main catalog.
+   These are interface colours, not DEM ramps or exported palettes. */
+:root{--ink:#17201f;--muted:#556462;--line:#d5d7cf;--paper:#fffefa;--back:#f4f2ea;--orange:#306780;--orange-hover:#245168;--green:#173f3c;--soft:#ece9df;--radius:13px;font-family:"Golos Text","Segoe UI",Arial,sans-serif}
+.locus-bar{display:flex;align-items:center;gap:clamp(12px,3vw,36px);padding:6px clamp(10px,3vw,32px);border-bottom:1px solid var(--line);background:var(--back)}
+.locus-home{display:flex;margin-right:auto;align-items:center;min-height:44px}
+.locus-home img{height:42px;width:auto;display:block}
+.locus-bar nav,.locus-langs{display:flex;align-items:center;gap:4px}
+.locus-bar nav a,.locus-langs a{display:inline-flex;align-items:center;min-height:44px;padding:6px 12px;color:var(--brand,var(--orange));text-decoration:none;font-weight:700;font-size:.875rem;border-radius:999px;white-space:nowrap}
+.locus-bar nav a[aria-current],.locus-langs a[aria-current]{background:var(--green);color:white}
+.locus-bar nav a:not([aria-current]):hover,.locus-langs a:not([aria-current]):hover{background:var(--soft)}
+.locus-langs{padding:2px;border:1px solid var(--line);border-radius:999px;background:var(--paper)}
+.locus-langs a{font-size:.75rem;padding:4px 8px;min-height:36px}
+.topbar .identity b,.section-heading h1,.palette-heading h2,.dialog h2{font-family:"Forum",Georgia,"Times New Roman",serif}
+.topbar .identity svg rect{fill:var(--green)}
+.topbar .identity svg g{stroke:#f4f2ea}
+.button.primary:hover{background:#27554e}
+.button.tinted,.chip:not(.approx){background:#e7eeea;color:var(--green);border-color:#ccd9d0}
+.button.tinted:hover,.button.plain:hover,.button:hover{background:var(--soft)}
+.empty-state{background:#f6f4ee}
+.map-stage{background-image:conic-gradient(#ece9df 25%,#fffefa 0 50%,#ece9df 0 75%,#fffefa 0)}
+.map-overlays span{border-color:var(--line)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,.map-stage:focus-visible{outline:3px solid var(--orange)}
+@media(max-width:560px){
+  .locus-bar{gap:5px;padding-inline:8px}
+  .locus-home img{height:34px}
+  .locus-bar nav a{padding-inline:7px;font-size:.75rem}
+  .locus-langs{gap:0}
+  .locus-langs a{padding-inline:6px}
+  .workspace-top,.map-actions{flex-wrap:wrap}
+  .map-actions{flex-shrink:1}
+  .dialog{max-width:calc(100vw - 20px)}
+  .topbar .identity b{overflow-wrap:anywhere}
+}

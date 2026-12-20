@@ -35,7 +35,7 @@ const translations = {
     socialNav: 'Социальные сети',
     instagram: 'LOCUS в Instagram', facebook: 'LOCUS в Facebook', threads: 'LOCUS в Threads',
     goHome: 'LOCUS — на главную', brandDigital: 'Цифровая', brandCartography: 'Картография',
-    mainNav: 'Основная навигация', navCatalog: 'Каталог', navContacts: 'Контакты', languageControl: 'Язык сайта',
+    mainNav: 'Основная навигация', navCatalog: 'Каталог', navTools: 'Инструменты', navContacts: 'Контакты', languageControl: 'Язык сайта',
     heroKicker: 'Цифровая картография Казахстана',
     heroTitle: 'Рельеф как образ территории',
     heroDescription: 'LOCUS — авторские карты рельефа Казахстана. Они показывают формы поверхности и перепады высот, дополняя их границами, населёнными пунктами, дорогами и гидрографией.',
@@ -64,7 +64,7 @@ const translations = {
     socialNav: 'Әлеуметтік желілер',
     instagram: 'LOCUS Instagram парақшасы', facebook: 'LOCUS Facebook парақшасы', threads: 'LOCUS Threads парақшасы',
     goHome: 'LOCUS — басты бетке', brandDigital: 'Цифрлық', brandCartography: 'Картография',
-    mainNav: 'Негізгі мәзір', navCatalog: 'Каталог', navContacts: 'Байланыс', languageControl: 'Сайт тілі',
+    mainNav: 'Негізгі мәзір', navCatalog: 'Каталог', navTools: 'Құралдар', navContacts: 'Байланыс', languageControl: 'Сайт тілі',
     heroKicker: 'Қазақстанның цифрлық картографиясы',
     heroTitle: 'Жер бедері — аумақтың бейнесі',
     heroDescription: 'LOCUS — Қазақстанның жер бедеріне арналған авторлық карталар. Олар жер бедерінің пішіндері мен биіктік айырмашылықтарын көрсетеді. Әкімшілік шекаралар, елді мекендер, жолдар мен гидрография карталарды толықтырады.',
@@ -116,6 +116,7 @@ function setLanguage(nextLanguage, fromUser = false) {
   currentLanguage = nextLanguage;
   document.documentElement.lang = nextLanguage;
   document.title = t('pageTitle');
+  document.getElementById('toolsNavLink').href = nextLanguage === 'kk' ? 'tools/kk.html' : 'tools/';
   const description = document.querySelector('meta[name="description"]');
   if (description) description.content = t('metaDescription');
   document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });

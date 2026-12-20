@@ -6,4 +6,10 @@
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
+  <url>
+    <loc>https://ktesifon-star.github.io/locus/tools/</loc>
+  </url>
+  <url>
+    <loc>https://ktesifon-star.github.io/locus/tools/kk.html</loc>
+  </url>
 </urlset>
