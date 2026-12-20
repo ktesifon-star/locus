@@ -238,9 +238,12 @@ function photoFrameLayout(map, viewer = false) {
     '--viewer-map-width': pct(openingWidth, width),
     '--viewer-map-height': pct(openingHeight, height)
   };
+  // Paint an underlap behind the side panels to avoid antialiased seams.
+  const bleed = 4;
+  const centerBleed = bleed * openingWidth / (right - left);
   const layers = [
+    [sideLeft - centerBleed, openingWidth + 2 * centerBleed, left - bleed, right - left + 2 * bleed],
     [0, sideLeft, start, sideLeft],
-    [sideLeft, openingWidth, left, right - left],
     [sideLeft + openingWidth, sideRight, right, sideRight]
   ];
   const art = '<svg class="frame-art" aria-hidden="true" focusable="false" viewBox="0 0 ' +
