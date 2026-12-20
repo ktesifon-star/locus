@@ -670,15 +670,19 @@ h2 {
   width: var(--viewer-frame-width);
   height: var(--viewer-frame-height);
   overflow: hidden;
-  /* Show just the wooden frame, using the same photograph as the card. */
-  background: #eee9df url("images/frames/landscape.webp") 49.62% 54.43% / 152.38% 144.63% no-repeat;
-  --viewer-opening: 3.67% 2.48% 3.81% 2.38%;
+  /* Frame with the hands and some clothing around it, cropped from the card photo. */
+  background: #eee9df url("images/frames/landscape.webp") 50.0000% 72.3270% / 117.6110% 118.3815% no-repeat;
+  --viewer-map-left: 13.0934%;
+  --viewer-map-top: 9.5954%;
+  --viewer-map-width: 73.3538%;
+  --viewer-map-height: 75.7225%;
 }
 .viewer-stage[data-orientation="portrait"] .viewer-frame {
-  background-image: url("images/frames/portrait.webp");
-  background-size: 310.93% 139.32%;
-  background-position: 49.81% 51.56%;
-  --viewer-opening: 3.13% 4.66% 3.27% 4.25%;
+  background: #eee9df url("images/frames/portrait.webp") 50.0000% 71.4286% / 197.9381% 113.1492% no-repeat;
+  --viewer-map-left: 20.6186%;
+  --viewer-map-top: 9.6133%;
+  --viewer-map-width: 57.9897%;
+  --viewer-map-height: 76.0221%;
 }
 .viewer-hint { grid-row: 4; margin: 0; padding: 8px 14px 11px; color: rgba(255,255,255,.45); background: #141b19; font-size: .72rem; text-align: center; }
 
@@ -805,22 +809,16 @@ h2 {
 
 #viewerImage {
   position: absolute;
-  inset: var(--viewer-opening);
-  width: auto;
-  height: auto;
+  top: var(--viewer-map-top);
+  left: var(--viewer-map-left);
+  width: var(--viewer-map-width);
+  height: var(--viewer-map-height);
   max-width: none;
   max-height: none;
-  /* Replaced elements do not stretch from opposing insets alone. */
-  width: calc(100% - 4.86%);
-  height: calc(100% - 7.48%);
   object-fit: contain;
   object-position: center;
   z-index: 1;
   pointer-events: none;
-}
-.viewer-stage[data-orientation="portrait"] #viewerImage {
-  width: calc(100% - 8.91%);
-  height: calc(100% - 6.40%);
 }
 
 .viewer-shield {

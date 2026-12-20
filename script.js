@@ -244,7 +244,7 @@ function updateStats() {
 
 function fitViewerFrame() {
   if (!dialog.open || !viewerStage.offsetWidth || !viewerStage.offsetHeight) return;
-  const ratio = viewerStage.dataset.orientation === 'portrait' ? 494 / 735 : 1008 / 708;
+  const ratio = viewerStage.dataset.orientation === 'portrait' ? 776 / 905 : 1306 / 865;
   const fit = Math.min(viewerStage.offsetWidth, viewerStage.offsetHeight * ratio);
   viewerStage.style.setProperty('--viewer-frame-width', `${Math.floor(fit * zoom)}px`);
   viewerStage.style.setProperty('--viewer-frame-height', `${Math.floor(fit * zoom / ratio)}px`);
