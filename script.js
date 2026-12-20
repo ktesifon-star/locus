@@ -242,17 +242,31 @@ function updateStats() {
   document.getElementById('regionCount').textContent = representedRegions.size;
 }
 
+function fitViewerFrame() {
+  if (!dialog.open || !viewerStage.offsetWidth || !viewerStage.offsetHeight) return;
+  const ratio = viewerStage.dataset.orientation === 'portrait' ? 494 / 735 : 1008 / 708;
+  const fit = Math.min(viewerStage.offsetWidth, viewerStage.offsetHeight * ratio);
+  viewerStage.style.setProperty('--viewer-frame-width', `${Math.floor(fit * zoom)}px`);
+  viewerStage.style.setProperty('--viewer-frame-height', `${Math.floor(fit * zoom / ratio)}px`);
+}
+
 function resetZoom() {
   zoom = 1;
-  viewerImage.style.transform = 'scale(1)';
+  fitViewerFrame();
   zoomValue.textContent = '100%';
   viewerStage.scrollTo({ left: 0, top: 0 });
 }
 
 function setZoom(nextZoom) {
+  const x = (viewerStage.scrollLeft + viewerStage.clientWidth / 2) / viewerStage.scrollWidth;
+  const y = (viewerStage.scrollTop + viewerStage.clientHeight / 2) / viewerStage.scrollHeight;
   zoom = Math.min(maxZoom, Math.max(minZoom, nextZoom));
-  viewerImage.style.transform = `scale(${zoom})`;
+  fitViewerFrame();
   zoomValue.textContent = `${Math.round(zoom * 100)}%`;
+  viewerStage.scrollTo({
+    left: x * viewerStage.scrollWidth - viewerStage.clientWidth / 2,
+    top: y * viewerStage.scrollHeight - viewerStage.clientHeight / 2
+  });
 }
 
 function renderRelatedMaps(map) {
@@ -307,6 +321,7 @@ function applyMapLocale(map) {
 function displayMap(map, openDialog = false, source = 'viewer') {
   if (!map) return;
 
+  viewerStage.dataset.orientation = map.portrait ? 'portrait' : 'landscape';
   viewerImage.src = map.src;
   viewerImage.dataset.mapId = map.id;
   passportYear.textContent = map.year || '—';
@@ -327,6 +342,7 @@ function displayMap(map, openDialog = false, source = 'viewer') {
   if (openDialog && !dialog.open) {
     dialog.showModal();
     document.body.style.overflow = 'hidden';
+    fitViewerFrame();
   }
 }
 
@@ -398,6 +414,11 @@ dialog.addEventListener('cancel', event => {
   event.preventDefault();
   closeMap();
 });
+
+if ('ResizeObserver' in window) {
+  new ResizeObserver(fitViewerFrame).observe(viewerStage, { box: 'border-box' });
+}
+window.addEventListener('resize', fitViewerFrame);
 
 viewerStage.addEventListener('wheel', event => {
   if (!dialog.open) return;

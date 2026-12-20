@@ -424,19 +424,19 @@ h2 {
   overflow: hidden;
   background: #f5f0e7 url("images/frames/landscape.webp") center / cover no-repeat;
   /* Opening measured within the centered 4:3 crop of the 3:2 photo. */
-  --frame-top: 19.8%;
-  --frame-left: 15.4%;
-  --frame-width: 69%;
-  --frame-height: 63%;
+  --frame-top: 19.35%;
+  --frame-left: 15.05%;
+  --frame-width: 69.8%;
+  --frame-height: 63.9%;
 }
 .map-card--portrait .map-thumb {
   aspect-ratio: 4 / 5;
   background-image: url("images/frames/portrait.webp");
   /* Keep the whole frame and both hands within the portrait crop. */
-  --frame-top: 17.5%;
-  --frame-left: 23%;
-  --frame-width: 54%;
-  --frame-height: 66%;
+  --frame-top: 16.95%;
+  --frame-left: 22.55%;
+  --frame-width: 54.9%;
+  --frame-height: 66.9%;
 }
 .map-thumb img {
   position: absolute;
@@ -535,9 +535,10 @@ h2 {
 .site-footer p { margin: 0; }
 
 .map-dialog {
-  width: 100vw;
+  width: 100%;
   max-width: none;
   height: 100vh;
+  height: 100dvh;
   max-height: none;
   margin: 0;
   padding: 0;
@@ -546,8 +547,9 @@ h2 {
   background: #101513;
 }
 .map-dialog::backdrop { background: rgba(0,0,0,.88); }
-.viewer-shell { position: relative; display: grid; grid-template-rows: auto auto 1fr auto; height: 100%; }
+.viewer-shell { position: relative; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; height: 100%; }
 .related-maps {
+  grid-row: 2;
   padding: 6px 14px 7px;
   border-bottom: 1px solid rgba(255,255,255,.10);
   background: #141b19;
@@ -623,6 +625,7 @@ h2 {
 .related-back-button[hidden] { display: none; }
 
 .viewer-toolbar {
+  grid-row: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -647,26 +650,37 @@ h2 {
 .viewer-controls button:hover { background: rgba(255,255,255,.12); }
 .viewer-close { font-size: 1.6rem !important; }
 .viewer-stage {
+  grid-row: 3;
   position: relative;
   overflow: auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   min-height: 0;
-  padding: 24px;
+  min-width: 0;
   overscroll-behavior: contain;
+  --viewer-frame-width: 0px;
+  --viewer-frame-height: 0px;
 }
-.viewer-stage img {
-  display: block;
-  max-width: min(94vw, 1600px);
-  max-height: calc(100vh - 145px);
-  width: auto;
-  height: auto;
-  transform-origin: center center;
-  user-select: none;
-  -webkit-user-drag: none;
+.viewer-presentation {
+  display: grid;
+  place-items: center;
+  width: max(100%, var(--viewer-frame-width));
+  height: max(100%, var(--viewer-frame-height));
 }
-.viewer-hint { margin: 0; padding: 8px 14px 11px; color: rgba(255,255,255,.45); background: #141b19; font-size: .72rem; text-align: center; }
+.viewer-frame {
+  position: relative;
+  width: var(--viewer-frame-width);
+  height: var(--viewer-frame-height);
+  overflow: hidden;
+  /* Show just the wooden frame, using the same photograph as the card. */
+  background: #eee9df url("images/frames/landscape.webp") 49.62% 54.43% / 152.38% 144.63% no-repeat;
+  --viewer-opening: 3.67% 2.48% 3.81% 2.38%;
+}
+.viewer-stage[data-orientation="portrait"] .viewer-frame {
+  background-image: url("images/frames/portrait.webp");
+  background-size: 310.93% 139.32%;
+  background-position: 49.81% 51.56%;
+  --viewer-opening: 3.13% 4.66% 3.27% 4.25%;
+}
+.viewer-hint { grid-row: 4; margin: 0; padding: 8px 14px 11px; color: rgba(255,255,255,.45); background: #141b19; font-size: .72rem; text-align: center; }
 
 .map-passport {
   position: absolute;
@@ -763,8 +777,6 @@ h2 {
   .related-map-button span { font-size: .68rem; }
   .viewer-title-block { display: none; }
   .viewer-controls { width: 100%; justify-content: flex-end; }
-  .viewer-stage { padding: 10px; justify-content: flex-start; align-items: flex-start; }
-  .viewer-stage img { max-width: 96vw; max-height: calc(100vh - 120px); margin: auto; }
   .viewer-hint { display: none; }
   .map-passport {
     right: 10px;
@@ -792,9 +804,23 @@ h2 {
 }
 
 #viewerImage {
-  position: relative;
+  position: absolute;
+  inset: var(--viewer-opening);
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  /* Replaced elements do not stretch from opposing insets alone. */
+  width: calc(100% - 4.86%);
+  height: calc(100% - 7.48%);
+  object-fit: contain;
+  object-position: center;
   z-index: 1;
   pointer-events: none;
+}
+.viewer-stage[data-orientation="portrait"] #viewerImage {
+  width: calc(100% - 8.91%);
+  height: calc(100% - 6.40%);
 }
 
 .viewer-shield {
