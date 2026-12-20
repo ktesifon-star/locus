@@ -400,68 +400,70 @@ h2 {
   transform: translateY(-3px);
   box-shadow: 0 14px 34px rgba(20,30,29,.12);
 }
+/* The map and photo stay separate: the image is fitted into the opening,
+   and the full-size viewer still uses the original map. */
 .map-card-button {
   position: relative;
-  display: block;
+  display: flex;
+  flex-direction: column;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  height: 100%;
   padding: 0;
   border: 0;
-  background: transparent;
+  background: var(--brand-dark);
   color: inherit;
   text-align: left;
   cursor: pointer;
 }
-/* Вертикальная карта Мангистау: книжная карточка и превью без обрезки. */
-.map-card--portrait .map-card-button {
-  aspect-ratio: 3 / 4;
-}
-.map-card--portrait .map-thumb img {
-  object-fit: contain;
-}
-
 .map-thumb {
-  position: absolute;
-  inset: 0;
+  position: relative;
+  display: block;
+  flex: 0 0 auto;
+  width: 100%;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
-  background: #d2d1ca;
+  background: #f5f0e7 url("images/frames/landscape.webp") center / cover no-repeat;
+  /* Opening measured within the centered 4:3 crop of the 3:2 photo. */
+  --frame-top: 19.8%;
+  --frame-left: 15.4%;
+  --frame-width: 69%;
+  --frame-height: 63%;
+}
+.map-card--portrait .map-thumb {
+  aspect-ratio: 4 / 5;
+  background-image: url("images/frames/portrait.webp");
+  /* Keep the whole frame and both hands within the portrait crop. */
+  --frame-top: 17.5%;
+  --frame-left: 23%;
+  --frame-width: 54%;
+  --frame-height: 66%;
 }
 .map-thumb img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: saturate(.86) contrast(.97);
-  transition: transform .45s ease, filter .3s ease;
-}
-.map-card-button:hover .map-thumb img,
-.map-card-button:focus-visible .map-thumb img {
-  transform: scale(1.035);
-  filter: saturate(1) contrast(1);
-}
-.map-thumb::after {
-  content: "";
   position: absolute;
-  inset: 38% 0 0;
-  background: linear-gradient(to bottom, transparent, rgba(8,24,22,.62));
-  pointer-events: none;
+  display: block;
+  top: var(--frame-top);
+  left: var(--frame-left);
+  width: var(--frame-width);
+  height: var(--frame-height);
+  max-width: none;
+  object-fit: contain;
+  object-position: center;
 }
 .map-label {
-  position: absolute;
-  z-index: 2;
-  left: 12px;
-  right: 12px;
-  bottom: 12px;
-  padding: 12px 14px;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 48px;
+  margin-top: auto;
+  padding: 10px 14px;
   text-align: center;
-  border: 1px solid rgba(255,255,255,.18);
-  border-radius: 13px;
   color: #fff;
-  background: rgba(12,37,34,.78);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  box-shadow: 0 8px 22px rgba(0,0,0,.14);
+  background: var(--brand-dark);
+  transition: background .2s ease;
 }
+.map-card { align-self: start; }
+.map-card-button:hover .map-label,
+.map-card-button:focus-visible .map-label { background: #23504c; }
 .map-title {
   display: block;
   font-family: var(--font-primary);
@@ -472,7 +474,7 @@ h2 {
 }
 .map-card-button:focus-visible {
   outline: 3px solid rgba(47,104,98,.55);
-  outline-offset: 3px;
+  outline-offset: -3px;
   border-radius: 20px;
 }
 .empty-state { padding: 50px 0; color: var(--muted); text-align: center; }
