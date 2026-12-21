@@ -36,7 +36,6 @@ const translations = {
     instagram: 'LOCUS в Instagram', facebook: 'LOCUS в Facebook', threads: 'LOCUS в Threads',
     goHome: 'LOCUS — на главную', brandDigital: 'Цифровая', brandCartography: 'Картография',
     mainNav: 'Основная навигация', navCatalog: 'Каталог', navTools: 'Инструменты', navContacts: 'Контакты', languageControl: 'Язык сайта',
-    heroKicker: 'Цифровая картография Казахстана',
     heroTitle: 'Рельеф как образ территории',
     heroDescription: 'LOCUS — авторские карты рельефа Казахстана. Они показывают формы поверхности и перепады высот, дополняя их границами, населёнными пунктами, дорогами и гидрографией.',
     viewMaps: 'Смотреть карты', orderMap: 'Заказать карту',
@@ -65,7 +64,6 @@ const translations = {
     instagram: 'LOCUS Instagram парақшасы', facebook: 'LOCUS Facebook парақшасы', threads: 'LOCUS Threads парақшасы',
     goHome: 'LOCUS — басты бетке', brandDigital: 'Цифрлық', brandCartography: 'Картография',
     mainNav: 'Негізгі мәзір', navCatalog: 'Каталог', navTools: 'Құралдар', navContacts: 'Байланыс', languageControl: 'Сайт тілі',
-    heroKicker: 'Қазақстанның цифрлық картографиясы',
     heroTitle: 'Жер бедері — аумақтың бейнесі',
     heroDescription: 'LOCUS — Қазақстанның жер бедеріне арналған авторлық карталар. Олар жер бедерінің пішіндері мен биіктік айырмашылықтарын көрсетеді. Әкімшілік шекаралар, елді мекендер, жолдар мен гидрография карталарды толықтырады.',
     viewMaps: 'Карталарды көру', orderMap: 'Картаға тапсырыс беру',
@@ -256,18 +254,9 @@ function photoFrameLayout(map, viewer = false) {
 }
 
 function renderMaps() {
-  let filtered;
-
-  if (activeFilter === 'all') {
-    filtered = maps.filter(map => {
-      if (map.type === 'region') return true;
-      return !getRegionMap(map.parentRegionId);
-    });
-  } else {
-    filtered = maps.filter(map => map.type === activeFilter);
-  }
-
-  filtered = sortMapsByTitle(filtered);
+  const filtered = sortMapsByTitle(
+    activeFilter === 'all' ? maps : maps.filter(map => map.type === activeFilter)
+  );
 
   grid.innerHTML = filtered.map(map => {
     const layout = photoFrameLayout(map);
@@ -333,7 +322,7 @@ function renderRelatedMaps(map) {
   const regionMap = map.type === 'region' ? map : getRegionMap(map.parentRegionId);
   const districts = regionMap ? getDistrictsForRegion(regionMap.id) : [];
 
-  if (!regionMap || districts.length === 0) {
+  if (map.id === 'north-kazakhstan' || !regionMap || districts.length === 0) {
     relatedMaps.hidden = true;
     relatedMapsList.innerHTML = '';
     relatedBackButton.hidden = true;
