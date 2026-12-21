@@ -759,8 +759,11 @@ h2 {
   }
   .related-map-button img { width: 50px; height: 34px; }
   .related-map-button span { font-size: .68rem; }
-  .viewer-title-block { display: none; }
-  .viewer-controls { width: 100%; justify-content: flex-end; }
+  .viewer-toolbar { align-items: center; gap: 8px; }
+  .viewer-title-block { flex: 1; }
+  #dialogTitle { white-space: normal; font-size: .9rem; line-height: 1.12; overflow-wrap: anywhere; }
+  .viewer-kicker { font-size: .58rem; line-height: 1.15; }
+  .viewer-controls { flex: 0 0 auto; gap: 4px; }
   .viewer-hint { display: none; }
   .map-passport {
     right: 10px;

@@ -5,10 +5,10 @@ const maps = [
   { id: 'atyrau', src: 'images/maps/map9.jpg', thumb: 'images/thumbs/map9.jpg', size: [2800, 1980], thumbSize: [960, 679], title: 'Атырауская область', region: 'Атырауская область', type: 'region', year: '2026', projection: 'WGS 84 / UTM zone 39N', dem: 'Copernicus GLO-30' },
   { id: 'kostanay', src: 'images/maps/map1.jpg', thumb: 'images/thumbs/map1.jpg', size: [1980, 2800], thumbSize: [679, 960], portrait: true, title: 'Костанайская область', region: 'Костанайская область', type: 'region', year: '2025', projection: 'WGS 84 / UTM zone 41N', dem: 'Copernicus GLO-30' },
   { id: 'pavlodar', src: 'images/maps/map4.jpg', thumb: 'images/thumbs/map4.jpg', size: [1980, 2800], thumbSize: [679, 960], portrait: true, title: 'Павлодарская область', region: 'Павлодарская область', type: 'region', year: '2025', projection: 'WGS 84 / UTM zone 43N', dem: 'Copernicus GLO-30' },
-  { id: 'north-kazakhstan', src: 'images/maps/map3.jpg?v=20261215', thumb: 'images/thumbs/map3.jpg?v=20261215', size: [2048, 1453], thumbSize: [800, 568], title: 'Северо-Казахстанская область', region: 'Северо-Казахстанская область', type: 'region', year: '2026', projection: 'UTM 42N', dem: 'FABDEM V1-2' },
-  { id: 'g-musrepov', src: 'images/maps/map12.jpg', thumb: 'images/thumbs/map12.webp', size: [1200, 1695], thumbSize: [900, 1271], portrait: true, title: 'Район имени Г. Мусрепова', region: 'Северо-Казахстанская область', parentRegionId: 'north-kazakhstan', type: 'district', year: '2026', projection: 'WGS 84 / UTM zone 42N', dem: 'Copernicus GLO-30' },
+  { id: 'north-kazakhstan', showRelated: false, src: 'images/maps/map3.jpg?v=20261215', thumb: 'images/thumbs/map3.jpg?v=20261215', size: [2048, 1453], thumbSize: [800, 568], title: 'Северо-Казахстанская область', region: 'Северо-Казахстанская область', type: 'region', year: '2026', projection: 'UTM 42N', dem: 'FABDEM V1-2' },
+  { id: 'g-musrepov', showRelated: false, src: 'images/maps/map12.jpg', thumb: 'images/thumbs/map12.webp', size: [1200, 1695], thumbSize: [900, 1271], portrait: true, title: 'Район имени Г. Мусрепова', region: 'Северо-Казахстанская область', parentRegionId: 'north-kazakhstan', type: 'district', year: '2026', projection: 'WGS 84 / UTM zone 42N', dem: 'Copernicus GLO-30' },
   { id: 'aiyrtau', src: 'images/maps/map8.jpg', thumb: 'images/thumbs/map8.jpg', size: [1980, 2800], thumbSize: [679, 960], portrait: true, title: 'Айыртауский район', region: 'Северо-Казахстанская область', parentRegionId: 'north-kazakhstan', type: 'district', year: '2026', projection: 'WGS 84 / UTM zone 42N', dem: 'Copernicus GLO-30' },
-  { id: 'shal-akyn', src: 'images/maps/map10.jpg', thumb: 'images/thumbs/map10.jpg', size: [2091, 2957], thumbSize: [990, 1400], portrait: true, title: 'Район Шал акына', region: 'Северо-Казахстанская область', parentRegionId: 'north-kazakhstan', type: 'district', year: '2026', projection: 'WGS 84 / UTM zone 42N', dem: 'Copernicus GLO-30' },
+  { id: 'shal-akyn', showRelated: false, src: 'images/maps/map10.jpg', thumb: 'images/thumbs/map10.jpg', size: [2091, 2957], thumbSize: [990, 1400], portrait: true, title: 'Район Шал акына', region: 'Северо-Казахстанская область', parentRegionId: 'north-kazakhstan', type: 'district', year: '2026', projection: 'WGS 84 / UTM zone 42N', dem: 'Copernicus GLO-30' },
   { id: 'sozak', src: 'images/maps/map5.jpg', thumb: 'images/thumbs/map5.jpg', size: [1980, 2800], thumbSize: [679, 960], portrait: true, title: 'Сузакский район', region: 'Туркестанская область', parentRegionId: 'turkistan', type: 'district', year: '2025', projection: 'WGS 84 / UTM zone 42N', dem: 'Copernicus GLO-30' }
 ];
 
@@ -44,7 +44,7 @@ const translations = {
     supportMessage: 'Если карты вам нравятся, вы можете поддержать дальнейшую работу над проектом.',
     callPhone: 'Позвонить: +7 775 551 69 42',
     catalogHeading: 'Каталог карт', mapFilters: 'Фильтр карт',
-    filterAll: 'Все', filterDistricts: 'Районы', filterRegions: 'Области',
+    filterAll: 'Все', filterDistricts: 'Районы', filterRegions: 'Области', catalogCount: 'Найдено карт:',
     emptyCatalog: 'По вашему запросу карты не найдены.',
     catalogFuture: 'По мере работы карты всех областей Казахстана появятся в каталоге.',
     catalogOrderNote: 'Если вы хотите приобрести какую-либо из представленных карт или заказать другую — дайте знать! Я делаю цифровые карты. Если вам нужна бумажная карта или плакат — тоже дайте знать, и я посмотрю, что можно сделать.',
@@ -72,7 +72,7 @@ const translations = {
     supportMessage: 'Егер карталар сізге ұнаса, жобаны әрі қарай дамытуға қолдау көрсете аласыз.',
     callPhone: 'Қоңырау шалу: +7 775 551 69 42',
     catalogHeading: 'Карталар каталогы', mapFilters: 'Карталарды сүзгілеу',
-    filterAll: 'Барлығы', filterDistricts: 'Аудандар', filterRegions: 'Облыстар',
+    filterAll: 'Барлығы', filterDistricts: 'Аудандар', filterRegions: 'Облыстар', catalogCount: 'Табылған карталар саны:',
     emptyCatalog: 'Сұрауыңыз бойынша карталар табылмады.',
     catalogFuture: 'Уақыт өте келе каталогқа Қазақстанның барлық облыстарының карталары қосылады.',
     catalogOrderNote: 'Каталогтағы картаны сатып алғыңыз келсе немесе басқа аумақтың картасына тапсырыс бергіңіз келсе, хабарласыңыз! Мен цифрлық карталар жасаймын. Қағаз карта немесе плакат қажет болса, оны дайындау мүмкіндігін де қарастырамын.',
@@ -142,6 +142,7 @@ function setLanguage(nextLanguage, fromUser = false) {
 
 const grid = document.getElementById('mapGrid');
 const emptyState = document.getElementById('emptyState');
+const catalogStatus = document.getElementById('catalogStatus');
 const filterTabs = [...document.querySelectorAll('.filter-tab')];
 const dialog = document.getElementById('mapDialog');
 const viewerImage = document.getElementById('viewerImage');
@@ -277,6 +278,8 @@ function renderMaps() {
   }).join('');
 
   emptyState.hidden = filtered.length !== 0;
+  const countLabel = t('catalogCount') + ' ' + filtered.length;
+  if (catalogStatus.textContent !== countLabel) catalogStatus.textContent = countLabel;
 }
 
 function updateStats() {
@@ -322,7 +325,7 @@ function renderRelatedMaps(map) {
   const regionMap = map.type === 'region' ? map : getRegionMap(map.parentRegionId);
   const districts = regionMap ? getDistrictsForRegion(regionMap.id) : [];
 
-  if (map.id === 'north-kazakhstan' || !regionMap || districts.length === 0) {
+  if (map.showRelated === false || !regionMap || districts.length === 0) {
     relatedMaps.hidden = true;
     relatedMapsList.innerHTML = '';
     relatedBackButton.hidden = true;
