@@ -384,7 +384,10 @@ h2 {
 .map-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
+  width: 90%;
+  max-width: 1080px;
+  margin-inline: auto;
+  gap: clamp(24px, 2.6vw, 36px);
 }
 .map-card {
   min-width: 0;
@@ -743,7 +746,7 @@ h2 {
   .catalog-section { padding-top: 20px; padding-bottom: 24px; }
   .catalog-toolbar { align-items: stretch; flex-direction: column; }
   .filter-tabs { overflow-x: auto; }
-  .map-grid { grid-template-columns: 1fr; gap: 13px; }
+  .map-grid { grid-template-columns: 1fr; width: 94%; max-width: 430px; gap: 22px; }
   .contact-section { padding-top: 12px; padding-bottom: 28px; }
   .contact-card { padding: 20px 22px; border-radius: 16px; }
   .site-footer { flex-direction: column; gap: 8px; }
