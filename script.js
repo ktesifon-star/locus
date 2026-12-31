@@ -219,11 +219,43 @@ const photoFrames = {
   }
 };
 
+// Larger-format regional prints have their own photo, with a frame wider
+// than the model's torso. District mockups retain their original art.
+const regionalPhotoFrames = {
+  portrait: {
+    asset: 'images/frames/region-portrait.webp',
+    opening: [432, 98, 1098, 906],
+    thumbCrop: [288, 0, 1242, 1024],
+    viewerCrop: [310, 48, 1226, 984]
+  },
+  landscape: {
+    asset: 'images/frames/region-landscape.webp',
+    opening: [132, 126, 1404, 873],
+    thumbCrop: [0, 10, 1536, 1014],
+    viewerCrop: [0, 65, 1536, 980]
+  }
+};
+
 function photoFrameLayout(map, viewer = false) {
-  const photo = photoFrames[map.portrait ? 'portrait' : 'landscape'];
-  const [start, top, end, bottom] = viewer ? photo.viewerCrop : photo.thumbCrop;
+  const orientation = map.portrait ? 'portrait' : 'landscape';
+  const standard = photoFrames[orientation];
+  const photo = map.type === 'region' ? regionalPhotoFrames[orientation] : standard;
+  let [start, top, end, bottom] = viewer ? photo.viewerCrop : photo.thumbCrop;
   const [left, upper, right, lower] = photo.opening;
   const [mapW, mapH] = viewer ? map.size : map.thumbSize;
+  if (!viewer && photo !== standard) {
+    // Keep the exact existing catalog aspect ratio for this specific map;
+    // only the image inside the unchanged container gets the larger print.
+    const [oldStart, oldTop, oldEnd, oldBottom] = standard.thumbCrop;
+    const [oldLeft, oldUpper, oldRight, oldLower] = standard.opening;
+    const oldWidth = (oldLeft - oldStart) + (oldEnd - oldRight) +
+      (oldLower - oldUpper) * mapW / mapH;
+    const targetWidth = oldWidth * (bottom - top) / (oldBottom - oldTop);
+    const availableSideWidth = left + (1536 - right);
+    const sideWidth = targetWidth - (lower - upper) * mapW / mapH;
+    start = left - sideWidth * left / availableSideWidth;
+    end = right + sideWidth * (1536 - right) / availableSideWidth;
+  }
   const sideLeft = left - start;
   const sideRight = end - right;
   const openingHeight = lower - upper;
