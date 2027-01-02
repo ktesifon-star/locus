@@ -1,10 +1,10 @@
 :root {
   --ink: #17201f;
   --muted: #687471;
-  --brand: #306780;
-  --brand-dark: #173f3c;
-  --panel-brand: #0f597a;
-  --brand-soft: #dfe9e3;
+  --brand: #0f597a;
+  --brand-dark: #254a55;
+  --panel-brand: #365c69;
+  --brand-soft: #e2e9e8;
   --paper: #f4f2ea;
   --paper-2: #ece9df;
   --line: rgba(23, 32, 31, 0.14);
@@ -39,7 +39,7 @@ img { max-width: 100%; }
 }
 
 .site-header {
-  --header-brand: #0f597a;
+  --header-brand: var(--brand);
   position: sticky;
   top: 0;
   z-index: 100;
@@ -89,12 +89,12 @@ img { max-width: 100%; }
 .social-link:hover,
 .social-link:focus-visible {
   color: var(--white);
-  background: var(--brand-dark);
-  border-color: var(--brand-dark);
+  background: var(--brand);
+  border-color: var(--brand);
   transform: translateY(-1px);
 }
 .social-link:focus-visible {
-  outline: 3px solid rgba(48,103,128,.22);
+  outline: 3px solid rgba(15,89,122,.22);
   outline-offset: 2px;
 }
 
@@ -162,7 +162,7 @@ img { max-width: 100%; }
   line-height: 1;
   white-space: nowrap;
 }
-.language-button.active { color: #fff; background: var(--brand-dark); }
+.language-button.active { color: #fff; background: var(--brand); }
 .language-button:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
 .header-nav a {
   color: var(--muted);
@@ -170,7 +170,7 @@ img { max-width: 100%; }
   font-weight: 700;
   text-decoration: none;
 }
-.header-nav a:hover { color: var(--brand-dark); }
+.header-nav a:hover { color: var(--brand); }
 
 .hero {
   position: relative;
@@ -185,7 +185,7 @@ img { max-width: 100%; }
   color: var(--white);
   background:
     radial-gradient(circle at 78% 35%, rgba(255,255,255,.11), transparent 0 19%, transparent 20%),
-    linear-gradient(135deg, #193f3b 0%, #285c56 52%, #173632 100%);
+    linear-gradient(135deg, #254a55 0%, #365c69 52%, #223e48 100%);
 }
 .hero::before {
   content: "";
@@ -268,8 +268,8 @@ h1 {
   transition: transform .2s ease, background .2s ease, border-color .2s ease;
 }
 .button:hover { transform: translateY(-2px); }
-.button-primary { color: var(--brand-dark); background: #e3eee9; }
-.button-secondary { color: var(--white); border-color: rgba(255,255,255,.36); background: transparent; }
+.button-primary { color: var(--brand-dark); background: var(--brand-soft); }
+.button-secondary { color: var(--brand-soft); border-color: rgba(226,233,232,.44); background: rgba(226,233,232,.08); }
 .hero-stats {
   display: flex;
   justify-content: center;
@@ -296,9 +296,9 @@ h1 {
   max-width: 1320px;
   margin: 0 auto;
   padding: 12px 20px;
-  border: 1px solid #cd796a;
+  border: 1px solid #c7a89b;
   border-radius: 14px;
-  background: #fff0df;
+  background: #f5ede2;
   text-align: center;
 }
 .support-message {
@@ -326,7 +326,7 @@ h1 {
   justify-content: center;
   width: 22px;
   height: 22px;
-  color: #d75a48;
+  color: #a76659;
   text-decoration: none;
   transition: color .2s ease, transform .2s ease;
 }
@@ -395,7 +395,8 @@ h2 {
   cursor: pointer;
   font-weight: 800;
 }
-.filter-tab.active { color: var(--white); background: var(--brand-dark); }
+.filter-tab.active { color: var(--white); background: var(--brand); }
+.filter-tab:not(.active):hover { color: var(--brand-dark); background: var(--brand-soft); }
 
 .map-grid {
   display: grid;
@@ -474,7 +475,7 @@ h2 {
 }
 .map-card { align-self: start; }
 .map-card-button:hover .map-label,
-.map-card-button:focus-visible .map-label { background: #0b4864; }
+.map-card-button:focus-visible .map-label { background: var(--brand-dark); }
 .map-title {
   display: block;
   font-family: var(--font-primary);
@@ -484,7 +485,7 @@ h2 {
   text-shadow: 0 1px 2px rgba(0,0,0,.18);
 }
 .map-card-button:focus-visible {
-  outline: 3px solid rgba(47,104,98,.55);
+  outline: 3px solid rgba(15,89,122,.55);
   outline-offset: -3px;
   border-radius: 20px;
 }
@@ -513,9 +514,9 @@ h2 {
   padding: 24px 30px;
   border-radius: 18px;
   color: var(--white);
-  background: var(--panel-brand);
+  background: var(--brand-dark);
 }
-.contact-card .eyebrow { margin-bottom: 8px; color: #a9cbc5; }
+.contact-card .eyebrow { margin-bottom: 8px; color: #c7d7d8; }
 .contact-card h2 {
   max-width: 690px;
   font-family: var(--font-primary);
