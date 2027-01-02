@@ -3,6 +3,7 @@
   --muted: #687471;
   --brand: #306780;
   --brand-dark: #173f3c;
+  --panel-brand: #0f597a;
   --brand-soft: #dfe9e3;
   --paper: #f4f2ea;
   --paper-2: #ece9df;
@@ -427,7 +428,7 @@ h2 {
   height: 100%;
   padding: 0;
   border: 0;
-  background: var(--brand-dark);
+  background: var(--panel-brand);
   color: inherit;
   text-align: left;
   cursor: pointer;
@@ -468,12 +469,12 @@ h2 {
   padding: 10px 14px;
   text-align: center;
   color: #fff;
-  background: var(--brand-dark);
+  background: var(--panel-brand);
   transition: background .2s ease;
 }
 .map-card { align-self: start; }
 .map-card-button:hover .map-label,
-.map-card-button:focus-visible .map-label { background: #23504c; }
+.map-card-button:focus-visible .map-label { background: #0b4864; }
 .map-title {
   display: block;
   font-family: var(--font-primary);
@@ -512,7 +513,7 @@ h2 {
   padding: 24px 30px;
   border-radius: 18px;
   color: var(--white);
-  background: var(--brand-dark);
+  background: var(--panel-brand);
 }
 .contact-card .eyebrow { margin-bottom: 8px; color: #a9cbc5; }
 .contact-card h2 {
