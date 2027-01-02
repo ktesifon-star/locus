@@ -38,6 +38,7 @@ img { max-width: 100%; }
 }
 
 .site-header {
+  --header-brand: #0f597a;
   position: sticky;
   top: 0;
   z-index: 100;
@@ -66,7 +67,7 @@ img { max-width: 100%; }
   height: 36px;
   border: 1px solid var(--line);
   border-radius: 50%;
-  color: var(--brand);
+  color: var(--header-brand);
   background: rgba(255,255,255,.34);
   text-decoration: none;
   transition: color .2s ease, background .2s ease, border-color .2s ease, transform .2s ease;
@@ -106,8 +107,22 @@ img { max-width: 100%; }
 }
 .brand-logo-wrap { height: 54px; display: flex; align-items: center; }
 .brand-logo { display: block; width: auto; height: 100%; object-fit: contain; }
+/* Recolor only the header logo; retain the original alpha silhouette and dimensions. */
+@supports ((mask-image: url("images/logo.png")) or (-webkit-mask-image: url("images/logo.png"))) {
+  .site-header .brand-logo-wrap { position: relative; }
+  .site-header .brand-logo { opacity: 0; }
+  .site-header .brand-logo-wrap::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-color: var(--header-brand);
+    -webkit-mask: url("images/logo.png") center / contain no-repeat;
+    mask: url("images/logo.png") center / contain no-repeat;
+  }
+}
 .brand-kicker {
-  color: var(--brand);
+  color: var(--header-brand);
   font-size: clamp(.84rem, 1.45vw, 1.15rem);
   font-weight: 800;
   letter-spacing: .14em;
